@@ -1,4 +1,4 @@
-# ROS2 Tutorial: Custom interfaces [SPANISH/ESPAÑOL]
+# ROS2 Tutorial: Custom interfaces (msgs) [SPANISH/ESPAÑOL]
 
 * Autor: Agutig (Álvaro "Guti" Gutiérrez García)
 * Ultima revisión: Mayo 2024
@@ -7,7 +7,9 @@
 
 ## Resumen
 
-Las interfaces en ROS 2 representan los mensajes a través de los cuales se facilita la comunicación. Aunque estas interfaces pueden diseñarse específicamente para un paquete determinado, es recomendable generarlas en un paquete separado e independiente. Esto se debe a que, conceptualmente, otros nodos podrían recibir y entender los mensajes personalizados (interfaces) incluso si los paquetes de nodos publicador/suscriptor fueron diseñados para funcionar únicamente en parejas. 
+Las interfaces en ROS 2 representan los mensajes a través de los cuales se facilita la comunicación. Existen tres tipos de interfaces: .msg , .serv y .action , aunque en este tutorial solo se cubrirá .msg. 
+
+Aunque estas interfaces pueden diseñarse específicamente para un paquete determinado, es recomendable generarlas en un paquete separado e independiente. Esto se debe a que, conceptualmente, otros nodos podrían recibir y entender los mensajes personalizados (interfaces) incluso si los paquetes de nodos publicador/suscriptor fueron diseñados para funcionar únicamente en parejas. 
 
 ## Tutorial
 
@@ -24,17 +26,17 @@ Las interfaces en ROS 2 representan los mensajes a través de los cuales se faci
 
 ### 2. Borrar todo en el paquete excepto los archivos CMakeLists.txt, package.xml
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_0.png" width="350" height="225">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_0.png" width="275" height="150">
 
 ### 3. Crear una carpeta msg donde guardaremos las estructuras de los .msg . La estructura se debe ver asi:
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_1.png" width="350" height="225">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_1.png" width="275" height="160">
 
 ### 4. En la carpeta msg crear nuestro primer archivo “.msg” que definirá la estructura de los mensajes. NOTA: La primera letra del archivo debe ser en mayúsculas
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_2.png" width="350" height="225">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_2.png" width="275" height="180">
 
-### 5.Dentro de esta archivo, añadiremos los elementos que necesitaremos en nuestras interfaces, similar a un json. La estructura que debemos seguir es
+### 5. Dentro de esta archivo, añadiremos los elementos que necesitaremos en nuestras interfaces, similar a un json. La estructura que debemos seguir es
 
 ```
 tipo nombre_variable
@@ -53,7 +55,8 @@ uint8[] vector_g #G matrix flattened into a vector
 uint8[] vector_b #B matrix flattened into a vector
 ```
 
-The built-in types that can be used can be found in more detail in the official documentation, following the next [link](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html) [1] . From this link, the following tables for these basic types and it's arrays can be retrieved.
+Los tipos integrados que se pueden usar se describen con más detalle en la documentación oficial, disponible en el siguiente [enlace [1]](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html). De este enlace se pueden extraer las siguientes tablas que detallan estos tipos básicos y sus arreglos.
+
 
 #### Tipos básicos
 | Type name | C++             | Python          | DDS type          |
@@ -82,14 +85,31 @@ The built-in types that can be used can be found in more detail in the official 
 | bounded dynamic array     | custom_class<T, N>   | builtins.list*  | sequence<T, N>   |
 | bounded string            | std::string          | builtins.str*   | string           |
 
-Adicionalmente, la documentación oficial [1] cubre puntos interesantes a tener en cuenta, de cara al manejo de posibles errores
-de tipos, de memoria o simplemente optimizar la codificación de la información para comprimirla lo máximo posible.
+Adicionalmente, la documentación oficial [[1]](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html) cubre puntos (y ejemplos) interesantes a tener en cuenta, de cara al manejo de posibles errores
+de tipos, de memoria o simplemente optimizar la codificación de la información para comprimirla lo máximo posible. Aqui te dejo un pequeño resumen.
 
-* Limitaciones en los tamaños de los arrays.
+* Limitaciones en los tamaños de los arrays y strings.
+```
+int32[] array sin límites (de enteros)
+int32[5] array limitado a 5 posiciones (de enteros)
+int32[<=5] array de hasta 5 posiciones (de enteros)
+
+string string de tamaño ilimitado
+string=10 Strings de 10 carácteres
+string<=10 String de hasta 10 carácteres
+```
+
 * Asignar valores por defecto en las interfaces
-* Asignar valores constantes a las interfaces de manera que sean inamobilbles.
+```
+tipo nombre valor_por_defecto
+```
 
+* Asignar valores constantes a las interfaces de manera que sean fijas.
 
+```
+tipo NOMBRE = valor_fijo
+```
+_Recuerda si usas constantes en poner el nombre en **MAYUSCULAS**_
 
 ### 6. Configurar el CMakeLists.txt . Principalmente hay que añadir las siguientes lineas: 
 
