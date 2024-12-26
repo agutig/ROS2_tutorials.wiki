@@ -24,15 +24,15 @@ Las interfaces en ROS 2 representan los mensajes a través de los cuales se faci
 
 ### 2. Borrar todo en el paquete excepto los archivos CMakeLists.txt, package.xml
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_0.png" width="400" height="250">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_0.png" width="350" height="225">
 
 ### 3. Crear una carpeta msg donde guardaremos las estructuras de los .msg . La estructura se debe ver asi:
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_1.png" width="500" height="300">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_1.png" width="350" height="225">
 
 ### 4. En la carpeta msg crear nuestro primer archivo “.msg” que definirá la estructura de los mensajes. NOTA: La primera letra del archivo debe ser en mayúsculas
 
-<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_2.png" width="500" height="300">
+<img src="https://github.com/agutig/media_repository/blob/main/ros2_custom_interfaces_tutorial/empty_package_2.png" width="350" height="225">
 
 ### 5.Dentro de esta archivo, añadiremos los elementos que necesitaremos en nuestras interfaces, similar a un json. La estructura que debemos seguir es
 
@@ -53,6 +53,41 @@ uint8[] vector_g #G matrix flattened into a vector
 uint8[] vector_b #B matrix flattened into a vector
 ```
 
+The built-in types that can be used can be found in more detail in the official documentation, following the next [link](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html) [1] . From this link, the following tables for these basic types and it's arrays can be retrieved.
+
+#### Tipos básicos
+| Type name | C++             | Python          | DDS type          |
+|-----------|-----------------|-----------------|-------------------|
+| bool      | bool            | builtins.bool   | boolean           |
+| byte      | uint8_t         | builtins.bytes* | octet             |
+| char      | char            | builtins.str*   | char              |
+| float32   | float           | builtins.float* | float             |
+| float64   | double          | builtins.float* | double            |
+| int8      | int8_t          | builtins.int*   | octet             |
+| uint8     | uint8_t         | builtins.int*   | octet             |
+| int16     | int16_t         | builtins.int*   | short             |
+| uint16    | uint16_t        | builtins.int*   | unsigned short    |
+| int32     | int32_t         | builtins.int*   | long              |
+| uint32    | uint32_t        | builtins.int*   | unsigned long     |
+| int64     | int64_t         | builtins.int*   | long long         |
+| uint64    | uint64_t        | builtins.int*   | unsigned long long|
+| string    | std::string     | builtins.str    | string            |
+| wstring   | std::u16string  | builtins.str    | wstring           |
+
+#### Arrays
+| Type name                  | C++                  | Python          | DDS type         |
+|----------------------------|----------------------|-----------------|------------------|
+| static array              | std::array<T, N>     | builtins.list*  | T[N]             |
+| unbounded dynamic array   | std::vector          | builtins.list   | sequence         |
+| bounded dynamic array     | custom_class<T, N>   | builtins.list*  | sequence<T, N>   |
+| bounded string            | std::string          | builtins.str*   | string           |
+
+Adicionalmente, la documentación oficial [1] cubre puntos interesantes a tener en cuenta, de cara al manejo de posibles errores
+de tipos, de memoria o simplemente optimizar la codificación de la información para comprimirla lo máximo posible.
+
+* Limitaciones en los tamaños de los arrays.
+* Asignar valores por defecto en las interfaces
+* Asignar valores constantes a las interfaces de manera que sean inamobilbles.
 
 
 
@@ -125,3 +160,7 @@ Y finalmente podemos rellenar sus atributos como:
 msg.width = 1920
 msg.height = 1080
 ```
+----------------------------------------------------------------
+## Referencias
+[1] ROS 2 Documentation, "About ROS Interfaces," ROS 2 Foxy Documentation, 2024. [Online]. Available: https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html. [Accessed: 26-Dec-2024].
+
