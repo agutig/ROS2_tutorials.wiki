@@ -86,7 +86,7 @@ Los tipos integrados que se pueden usar se describen con más detalle en la docu
 | bounded string            | std::string          | builtins.str*   | string           |
 
 Adicionalmente, la documentación oficial [[1]](https://docs.ros.org/en/foxy/Concepts/About-ROS-Interfaces.html) cubre puntos (y ejemplos) interesantes a tener en cuenta, de cara al manejo de posibles errores
-de tipos, de memoria o simplemente optimizar la codificación de la información para comprimirla lo máximo posible. Aqui te dejo un pequeño resumen.
+de tipos, de memoria o simplemente optimizar la codificación de la información para comprimirla lo máximo posible. Aquí te dejo un pequeño resumen.
 
 * Limitaciones en los tamaños de los arrays y strings.
 ```
