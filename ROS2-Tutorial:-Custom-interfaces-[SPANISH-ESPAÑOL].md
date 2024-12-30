@@ -1,7 +1,7 @@
 # ROS2 Tutorial: Custom interfaces (msgs) [SPANISH/ESPAÑOL]
 
 * Autor: Agutig (Álvaro "Guti" Gutiérrez García)
-* Ultima revisión: Mayo 2024
+* Última revisión: Mayo 2024
 * Version de ROS 2: Humble.
 * OS: Linux Ubuntu.
 
